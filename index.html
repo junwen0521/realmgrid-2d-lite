@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Procedural Dungeon Generator — RealmGrid 2D Lite | 2D Roguelike Map Generator Online</title>
+<meta name="description" content="Free procedural dungeon generator that runs in your browser. A 2D roguelike map generator online: create dungeon maps, cave systems, mine tunnels and overworld islands with seeded presets, live pan/zoom preview and free Map PNG export. Pro adds 16 presets, 256×256 maps, Tiled .tmj / LDtk export and a Unity 2D dungeon generator package.">
+<meta name="keywords" content="free procedural dungeon generator, 2d roguelike map generator online, tiled dungeon generator, unity 2d dungeon generator, cave generator, procedural level generator, dungeon map maker">
+<meta name="author" content="Zhang Jun Wen">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://junwen0521.github.io/realmgrid-2d-lite/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RealmGrid 2D Lite">
+<meta property="og:title" content="RealmGrid 2D Lite — Free Procedural Dungeon &amp; 2D Roguelike Map Generator Online">
+<meta property="og:description" content="Free browser dungeon generator: 4 free presets (roguelike crypt, slime cavern, mine tunnels, archipelago overworld), seeded generation, live pan/zoom and free Map PNG export. Pro adds 16 presets, 256×256 maps, Tiled/LDtk/CSV/JSON export and a Unity Editor package.">
+<meta property="og:image" content="https://junwen0521.github.io/realmgrid-2d-lite/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://junwen0521.github.io/realmgrid-2d-lite/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RealmGrid 2D Lite — Free Procedural Dungeon &amp; 2D Roguelike Map Generator Online">
+<meta name="twitter:description" content="Free procedural dungeon generator and 2D roguelike map generator online. Seeded maps, live preview, free Map PNG export; Pro adds Tiled/LDtk export and a Unity 2D dungeon generator package.">
+<meta name="twitter:image" content="https://junwen0521.github.io/realmgrid-2d-lite/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230b0e15%22/><rect x=%224%22 y=%224%22 width=%227%22 height=%227%22 fill=%22%233b82f6%22/><rect x=%2221%22 y=%224%22 width=%227%22 height=%227%22 fill=%22%23f5c542%22/><rect x=%2212%22 y=%2212%22 width=%227%22 height=%227%22 fill=%22%233b82f6%22/><rect x=%224%22 y=%2221%22 width=%227%22 height=%227%22 fill=%22%2322c55e%22/><rect x=%2221%22 y=%2221%22 width=%227%22 height=%227%22 fill=%22%23ef4444%22/></svg>">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lite.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "RealmGrid 2D Lite",
+  "alternateName": "RealmGrid 2D Lite (Free Browser Edition)",
+  "url": "https://junwen0521.github.io/realmgrid-2d-lite/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free procedural dungeon generator and 2D roguelike map generator online with 4 free seeded presets, BSP rooms, cellular automata caves, winding tunnels, overworld islands, live pan/zoom preview and free Map PNG export.",
+  "image": "https://junwen0521.github.io/realmgrid-2d-lite/og-image.png",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Zhang Jun Wen" }
+}
+</script>
+</head>
+<body class="lite">
+<div class="promo-banner" id="promoBanner">
+  <span class="promo-text"><strong>RealmGrid 2D Lite</strong> · Free Browser Edition — 4 free presets, maps up to 48×48, live pan/zoom &amp; free Map PNG export.</span>
+  <a class="promo-cta" id="bannerCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get RealmGrid 2D Pro ($5.99 one-time — 16 Presets, 256×256 Maps, Tiled/LDtk/Unity Export)</a>
+</div>
+<header id="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"></div>
+    <div>
+      <h1>RealmGrid 2D <span class="lite-tag">Lite</span> <span class="ver">Free Browser Edition</span></h1>
+      <div class="sub">Free Procedural Dungeon &amp; 2D Roguelike Map Generator · Runs in your browser</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <label class="seed-label">Seed <input id="seedInput" type="number" min="0" max="4294967295" step="1" value="1337"></label>
+    <button id="btnRandomSeed" title="Randomize seed">🎲 New Seed</button>
+    <button id="btnGenerate" class="primary">Generate</button>
+    <span id="status" class="status">Ready</span>
+  </div>
+</header>
+
+<main id="layout">
+  <aside id="left">
+    <h2>Presets <span class="count">4 Free + 12 Pro</span></h2>
+    <div id="presetList"></div>
+    <h2>Algorithm</h2>
+    <select id="algorithmSelect"></select>
+    <h2>Render Theme</h2>
+    <div id="themeList" class="themes"></div>
+  </aside>
+
+  <section id="center">
+    <div id="toolbar">
+      <label><input type="checkbox" id="tgGrid"> Grid</label>
+      <label><input type="checkbox" id="tgBitmask"> Bitmask numbers</label>
+      <label><input type="checkbox" id="tgPath" checked> Critical path / BFS heatmap</label>
+      <label><input type="checkbox" id="tgPOI" checked> POI icons</label>
+      <span class="spacer"></span>
+      <button id="btnZoomOut" title="Zoom out">−</button>
+      <span id="zoomLabel">100%</span>
+      <button id="btnZoomIn" title="Zoom in">+</button>
+      <button id="btnFit">Fit</button>
+    </div>
+    <div id="viewport">
+      <canvas id="mapCanvas"></canvas>
+      <div id="hint">Drag to pan · Scroll to zoom</div>
+    </div>
+    <div id="stats"></div>
+    <div id="batch">
+      <div class="batch-title">Batch 5-Seed Preview <button id="btnBatch" class="small">Refresh</button></div>
+      <div id="batchStrip"></div>
+    </div>
+  </section>
+
+  <aside id="right">
+    <h2>Map Size <span class="lite-note">Lite: up to 48×48</span> <span class="pro-badge" id="sizeProBadge" title="64×64 – 256×256 maps are a Pro feature">Pro 64–256</span></h2>
+    <div class="row2">
+      <label>Width <input type="number" id="p_width" min="8" max="256"></label>
+      <label>Height <input type="number" id="p_height" min="8" max="256"></label>
+    </div>
+
+    <div class="params" data-algo="bsp">
+      <h2>BSP Rooms &amp; Corridors</h2>
+      <label>Min room size <input type="range" id="p_minRoomSize" min="3" max="20"><output></output></label>
+      <label>Max room size <input type="range" id="p_maxRoomSize" min="3" max="30"><output></output></label>
+      <label>Corridor width <input type="range" id="p_corridorWidth" min="1" max="3"><output></output></label>
+      <label>Room density % <input type="range" id="p_roomDensity" min="10" max="100"><output></output></label>
+      <label>Loop chance % <input type="range" id="p_loopChance" min="0" max="100"><output></output></label>
+    </div>
+    <div class="params" data-algo="cellular">
+      <h2>Cellular Automata Caves</h2>
+      <label>Initial fill % <input type="range" id="p_fillPercent" min="30" max="65"><output></output></label>
+      <label>Smooth iterations <input type="range" id="p_smoothIterations" min="0" max="12"><output></output></label>
+      <label>Birth limit <input type="range" id="p_birthLimit" min="3" max="8"><output></output></label>
+      <label>Death limit <input type="range" id="p_deathLimit" min="1" max="6"><output></output></label>
+    </div>
+    <div class="params" data-algo="drunkard">
+      <h2>Drunkard's Walk</h2>
+      <label>Walker count <input type="range" id="p_walkerCount" min="1" max="12"><output></output></label>
+      <label>Floor target % <input type="range" id="p_floorTarget" min="15" max="70"><output></output></label>
+      <label>Branch chance % <input type="range" id="p_branchChance" min="0" max="40"><output></output></label>
+      <label>Turn chance % <input type="range" id="p_turnChance" min="0" max="100"><output></output></label>
+    </div>
+    <div class="params" data-algo="critical">
+      <h2>Critical-Path Room Grid</h2>
+      <label>Grid columns <input type="range" id="p_gridCols" min="2" max="10"><output></output></label>
+      <label>Grid rows <input type="range" id="p_gridRows" min="2" max="8"><output></output></label>
+      <label>Side room chance % <input type="range" id="p_sideRoomChance" min="0" max="100"><output></output></label>
+    </div>
+    <div class="params" data-algo="overworld">
+      <h2>Overworld Biome Island</h2>
+      <label>Noise scale <input type="range" id="p_noiseScale" min="4" max="64"><output></output></label>
+      <label>Island falloff % <input type="range" id="p_islandFalloff" min="0" max="100"><output></output></label>
+      <label>Water level % <input type="range" id="p_waterLevel" min="10" max="70"><output></output></label>
+    </div>
+
+    <h2>Points of Interest</h2>
+    <label>Treasure chests <input type="range" id="p_treasureCount" min="0" max="12"><output></output></label>
+    <label>Traps <input type="range" id="p_trapCount" min="0" max="20"><output></output></label>
+    <label>Torches <input type="range" id="p_torchCount" min="0" max="30"><output></output></label>
+    <label>Enemy spawns <input type="range" id="p_enemyCount" min="0" max="30"><output></output></label>
+
+    <h2>Import / Export</h2>
+    <div class="exports">
+      <button data-export="png" class="primary">⬇ PNG Map <span class="free-tag">Free</span></button>
+      <button data-export="minimap">Minimap PNG <span class="pro-badge">Pro</span></button>
+      <button data-export="collision">Collision PNG <span class="pro-badge">Pro</span></button>
+      <button data-export="tmj">Tiled .tmj <span class="pro-badge">Pro</span></button>
+      <button data-export="ldtk">LDtk .ldtk <span class="pro-badge">Pro</span></button>
+      <button data-export="csv">CSV Grid <span class="pro-badge">Pro</span></button>
+      <button data-export="json">Unity .realmgrid.json <span class="pro-badge">Pro</span></button>
+      <button data-export="zip">All-in-One Export Pack ZIP <span class="pro-badge">Pro</span></button>
+      <button id="btnImport">Import .realmgrid.json… <span class="pro-badge">Pro</span></button>
+      <button id="btnUnityPkg">Unity Editor Package <span class="pro-badge">Pro</span></button>
+      <input type="file" id="fileImport" accept=".json,application/json" hidden>
+    </div>
+    <div class="legend" id="legend"></div>
+  </aside>
+</main>
+<footer id="siteFooter">
+  <div class="foot-copy">RealmGrid 2D Lite · Free Browser Edition · Copyright (c) 2026 Zhang Jun Wen · Maps you generate are 100% yours, royalty-free.</div>
+  <nav class="more-tools" aria-label="More indie dev tools">
+    <span class="more-title">More Indie Dev Tools:</span>
+    <span>ChipForge Studio ($4.99) <a href="https://wuyoung.gumroad.com/l/xarptr" target="_blank" rel="noopener">Gumroad</a> · <a href="https://junwen0521.github.io/chipforge-studio-lite/" target="_blank" rel="noopener">Free Lite</a></span>
+    <span>BurstFX Studio ($5.99) <a href="https://wuyoung.gumroad.com/l/vzuip" target="_blank" rel="noopener">Gumroad</a> · <a href="https://junwen0521.github.io/burstfx-studio-lite/" target="_blank" rel="noopener">Free Lite</a></span>
+    <span>RetroCrunch ($3.99) <a href="https://wuyoung.gumroad.com/l/mywqtl" target="_blank" rel="noopener">Gumroad</a> · <a href="https://junwen0521.github.io/retrocrunch-lite/" target="_blank" rel="noopener">Free Lite</a></span>
+    <span>Creator Looks Free 10-LUT Pack ($0+) <a href="https://wuyoung.gumroad.com/l/dnijz" target="_blank" rel="noopener">Gumroad</a></span>
+  </nav>
+</footer>
+
+<div class="modal-backdrop" id="proModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <button class="modal-close" id="proModalClose" aria-label="Close">×</button>
+    <div class="modal-kicker">RealmGrid 2D Pro</div>
+    <h2 id="proModalTitle">Unlock the full generator</h2>
+    <p id="proModalReason" class="modal-reason"></p>
+    <img class="modal-demo" src="demo.gif" width="400" height="225" alt="RealmGrid 2D demo: procedural dungeons, caves and overworld maps" loading="lazy">
+    <div class="compare">
+      <div><h3>Lite (Free)</h3><ul><li>4 free presets</li><li>Maps up to 48×48</li><li>Live pan/zoom &amp; seed preview</li><li>Map PNG export</li></ul></div>
+      <div class="pro-col"><h3>Pro ($5.99)</h3><ul><li>All 16 presets + 5 algorithms</li><li>Maps up to 256×256</li><li>Tiled .tmj, LDtk .ldtk, CSV</li><li>Minimap, Collision PNG, .realmgrid.json</li><li>All-in-One Export Pack ZIP</li><li>Offline HTML5 app + Unity Editor package</li></ul></div>
+    </div>
+    <a class="modal-cta" id="modalCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get RealmGrid 2D Pro ($5.99 one-time — 16 Presets, 256×256 Maps, Tiled/LDtk/Unity Export)</a>
+    <div class="modal-fine">One-time purchase · Offline HTML5 app + Unity Editor package (Unity 2022.3 LTS+)</div>
+  </div>
+</div>
+
+<script src="gen.js"></script>
+<script src="presets.js"></script>
+<script src="zip.js"></script>
+<script src="export.js"></script>
+<script src="app.js"></script>
+<script src="lite.js"></script>
+</body>
+</html>

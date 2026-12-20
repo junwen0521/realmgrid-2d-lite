@@ -1,0 +1,35 @@
+name: Decode binary site assets
+
+# The site images are committed as base64 text (demo.gif.b64, og-image.png.b64)
+# because the publishing connector only writes text. This workflow decodes them
+# back into demo.gif and og-image.png and commits the binaries to main.
+# It does NOT enable GitHub Pages or change repository topics.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '_deploy_b64/**'
+      - '.github/workflows/deploy-assets.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode base64 assets
+        run: |
+          base64 -d _deploy_b64/demo.gif.b64 > demo.gif
+          base64 -d _deploy_b64/og-image.png.b64 > og-image.png
+          ls -la demo.gif og-image.png
+      - name: Commit decoded assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add demo.gif og-image.png
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Decode demo.gif and og-image.png from base64"
+          git push

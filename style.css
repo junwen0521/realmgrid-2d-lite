@@ -1,0 +1,96 @@
+/* RealmGrid 2D v1.0.0 — dark studio UI. Copyright (c) 2026 Zhang Jun Wen */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: #0b0e15; color: #dfe5f1; font: 13px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+button, select, input { font: inherit; color: inherit; }
+button {
+  background: #1b2233; border: 1px solid #2c3650; border-radius: 6px; padding: 6px 10px; cursor: pointer;
+}
+button:hover { background: #253049; border-color: #3d4c70; }
+button.primary { background: linear-gradient(180deg, #3b82f6, #2563eb); border-color: #3b82f6; color: #fff; font-weight: 600; }
+button.primary:hover { filter: brightness(1.1); }
+button.small { padding: 2px 8px; font-size: 11px; }
+select, input[type=number] { background: #121826; border: 1px solid #2c3650; border-radius: 6px; padding: 5px 7px; width: 100%; }
+
+#topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 10px 16px; background: #10152280; border-bottom: 1px solid #1f2738; background-color: #101522;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo {
+  width: 38px; height: 38px; border-radius: 8px;
+  background:
+    linear-gradient(#3b82f6 0 0) 3px 3px/9px 9px no-repeat, linear-gradient(#1e2940 0 0) 14px 3px/9px 9px no-repeat,
+    linear-gradient(#f5c542 0 0) 25px 3px/9px 9px no-repeat, linear-gradient(#1e2940 0 0) 3px 14px/9px 9px no-repeat,
+    linear-gradient(#3b82f6 0 0) 14px 14px/9px 9px no-repeat, linear-gradient(#3b82f6 0 0) 25px 14px/9px 9px no-repeat,
+    linear-gradient(#22c55e 0 0) 3px 25px/9px 9px no-repeat, linear-gradient(#3b82f6 0 0) 14px 25px/9px 9px no-repeat,
+    linear-gradient(#ef4444 0 0) 25px 25px/9px 9px no-repeat, #0b0e15;
+  border: 1px solid #2c3650;
+}
+h1 { font-size: 18px; margin: 0; letter-spacing: .2px; }
+.ver { font-size: 11px; color: #8ea0c4; font-weight: 500; margin-left: 4px; }
+.sub { color: #8ea0c4; font-size: 12px; }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.seed-label { display: flex; align-items: center; gap: 6px; color: #aab6d0; }
+.seed-label input { width: 120px; }
+.status { color: #7dd3a8; font-size: 12px; min-width: 160px; }
+
+#layout { flex: 1; display: grid; grid-template-columns: 250px 1fr 290px; min-height: 0; }
+aside { background: #0e121c; overflow-y: auto; padding: 10px 12px; }
+#left .preset { padding: 4px 9px; margin-bottom: 3px; }
+#left { border-right: 1px solid #1f2738; }
+#right { border-left: 1px solid #1f2738; }
+h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #8ea0c4; margin: 14px 0 8px; }
+h2:first-child { margin-top: 0; }
+.count { background: #1b2233; border-radius: 10px; padding: 1px 7px; color: #c7d2ea; }
+
+.preset { display: block; width: 100%; text-align: left; margin-bottom: 4px; padding: 6px 9px; background: #131927; }
+.preset .cat { display: block; font-size: 10px; color: #7f8db0; }
+.preset.active { border-color: #3b82f6; background: #172554; }
+.group-title { font-size: 11px; color: #6f7fa3; margin: 8px 0 4px; }
+
+.themes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.theme { padding: 6px; font-size: 12px; display: flex; align-items: center; gap: 6px; }
+.theme .sw { width: 18px; height: 18px; border-radius: 4px; border: 1px solid #0006; flex: none; }
+.theme.active { border-color: #3b82f6; background: #172554; }
+
+#center { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+#toolbar { display: flex; align-items: center; gap: 14px; padding: 8px 12px; background: #0e121c; border-bottom: 1px solid #1f2738; }
+#toolbar label { display: flex; align-items: center; gap: 5px; color: #c7d2ea; cursor: pointer; }
+.spacer { flex: 1; }
+#zoomLabel { min-width: 44px; text-align: center; color: #aab6d0; }
+#viewport {
+  flex: 1; position: relative; overflow: hidden; min-height: 0;
+  background-color: #070910;
+  background-image: linear-gradient(#0d111b 1px, transparent 1px), linear-gradient(90deg, #0d111b 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+#mapCanvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; cursor: grab; box-shadow: 0 8px 40px #000a; transform-origin: 0 0; }
+#mapCanvas.dragging { cursor: grabbing; }
+#hint { position: absolute; right: 10px; bottom: 8px; color: #6f7fa3; font-size: 11px; pointer-events: none; }
+#stats { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 12px; background: #0e121c; border-top: 1px solid #1f2738; }
+.stat { background: #141b2b; border: 1px solid #222c42; border-radius: 6px; padding: 3px 9px; font-size: 12px; color: #aab6d0; }
+.stat b { color: #eef2fb; font-weight: 600; }
+.stat.ok b { color: #6ee7a8; }
+.stat.bad b { color: #f87171; }
+#batch { background: #0c1019; border-top: 1px solid #1f2738; padding: 8px 12px 10px; }
+.batch-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #8ea0c4; margin-bottom: 6px; display: flex; gap: 10px; align-items: center; }
+#batchStrip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.batch-item { background: #121826; border: 1px solid #222c42; border-radius: 6px; padding: 4px; cursor: pointer; text-align: center; }
+.batch-item:hover { border-color: #3b82f6; }
+.batch-item canvas { width: 100%; height: 84px; object-fit: contain; image-rendering: pixelated; display: block; }
+.batch-item span { font-size: 11px; color: #aab6d0; }
+
+#right label { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 8px; margin-bottom: 7px; color: #c7d2ea; font-size: 12px; }
+#right label input[type=range] { grid-column: 1 / 2; width: 100%; accent-color: #3b82f6; }
+#right label output { grid-column: 2 / 3; min-width: 30px; text-align: right; color: #eef2fb; font-variant-numeric: tabular-nums; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.row2 label { display: flex; flex-direction: column; align-items: stretch; }
+.exports { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.exports .primary, .exports #btnImport { grid-column: 1 / 3; }
+.legend { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; font-size: 11px; color: #aab6d0; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+footer { padding: 5px 16px; font-size: 11px; color: #6f7fa3; background: #0c1019; border-top: 1px solid #1f2738; }

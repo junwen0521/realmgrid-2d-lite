@@ -1,0 +1,56 @@
+/* RealmGrid 2D Lite — banner, badges, modal, footer. Copyright (c) 2026 Zhang Jun Wen */
+.promo-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  padding: 7px 16px; background: linear-gradient(90deg, #1e1b4b, #172554 55%, #0f2a3f); border-bottom: 1px solid #312e81;
+  font-size: 12.5px; color: #dbe4ff;
+}
+.promo-cta, .modal-cta {
+  display: inline-block; text-decoration: none; font-weight: 700; color: #1a1200;
+  background: linear-gradient(180deg, #fcd34d, #f59e0b); border: 1px solid #fbbf24; border-radius: 7px; padding: 6px 12px;
+}
+.promo-cta:hover, .modal-cta:hover { filter: brightness(1.08); }
+.lite-tag { font-size: 11px; font-weight: 700; color: #0b0e15; background: #7dd3fc; border-radius: 5px; padding: 1px 6px; vertical-align: 2px; }
+.pro-badge {
+  display: inline-block; font-size: 9.5px; font-weight: 700; letter-spacing: .4px; color: #1a1200;
+  background: linear-gradient(180deg, #fcd34d, #f59e0b); border-radius: 4px; padding: 0 5px; margin-left: 5px; vertical-align: 1px;
+}
+.free-tag { font-size: 9.5px; font-weight: 700; color: #052e16; background: #86efac; border-radius: 4px; padding: 0 5px; margin-left: 4px; }
+.lite-note { text-transform: none; letter-spacing: 0; color: #7dd3a8; font-size: 10.5px; }
+#sizeProBadge { cursor: pointer; }
+.preset { position: relative; }
+.preset .pro-badge { position: absolute; right: 7px; top: 7px; }
+.preset.pro-preset { opacity: .72; }
+.preset.pro-preset:hover { opacity: 1; }
+.exports button.pro-btn { color: #aab6d0; }
+.exports #btnUnityPkg { grid-column: 1 / 3; }
+footer#siteFooter { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 18px; padding: 5px 16px; }
+.more-tools { display: flex; flex-wrap: wrap; gap: 3px 14px; }
+.more-tools .more-title { color: #aab6d0; font-weight: 600; }
+.more-tools a { color: #7dd3fc; text-decoration: none; }
+.more-tools a:hover { text-decoration: underline; }
+.modal-backdrop {
+  position: fixed; inset: 0; background: #000a; display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal {
+  position: relative; width: min(560px, 100%); max-height: 94vh; overflow-y: auto; background: #101522; border: 1px solid #2c3650;
+  border-radius: 12px; padding: 20px 22px; box-shadow: 0 20px 60px #000c;
+}
+.modal-close { position: absolute; right: 10px; top: 8px; font-size: 20px; line-height: 1; padding: 2px 9px; }
+.modal-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: #fbbf24; font-weight: 700; }
+.modal h2 { font-size: 20px; text-transform: none; letter-spacing: 0; color: #eef2fb; margin: 4px 0 8px; }
+.modal-reason { color: #c7d2ea; margin: 0 0 10px; }
+.modal-demo { display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto 12px; border-radius: 8px; border: 1px solid #2c3650; image-rendering: pixelated; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.compare > div { background: #0e121c; border: 1px solid #222c42; border-radius: 8px; padding: 8px 12px; }
+.compare .pro-col { border-color: #b45309; }
+.compare h3 { margin: 0 0 4px; font-size: 13px; }
+.compare ul { margin: 0; padding-left: 18px; font-size: 12px; color: #c7d2ea; }
+.modal-cta { display: block; text-align: center; padding: 10px 12px; font-size: 13.5px; }
+.modal-fine { text-align: center; font-size: 11px; color: #8ea0c4; margin-top: 8px; }
+@media (max-width: 900px) {
+  body { overflow: auto; height: auto; }
+  #layout { grid-template-columns: 1fr; }
+  #viewport { min-height: 420px; }
+  .compare { grid-template-columns: 1fr; }
+}
