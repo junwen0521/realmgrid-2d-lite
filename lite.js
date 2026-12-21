@@ -10,7 +10,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var FREE = ['Classic Roguelike Crypt', 'Organic Slime Cavern', 'Abandoned Mine Tunnels', 'Archipelago Overworld'];
   var MAX = 48;
-  var PRO_URL = 'https://wuyoung.gumroad.com/';
+  var PRO_URL = 'https://wuyoung.gumroad.com/l/fcoucl';
 
   function isFree(i) {
     var p = window.RealmGridPresets.PRESETS[i];
